@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ahmed Elmorsy CV</title>
+<style>
+@import url('../node_modules/@fontsource/archivo/latin-400.css');
+@import url('../node_modules/@fontsource/archivo/latin-600.css');
+@import url('../node_modules/@fontsource/archivo/latin-700.css');
+@import url('../node_modules/@fontsource/archivo/latin-ext-400.css');
+@page { size: A4; margin: 13mm 15mm 12mm; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 9.4pt/1.42 Archivo, Arial, sans-serif; color: #14201a; }
+a { color: inherit; text-decoration: none; }
+header { border-bottom: 5pt solid #f6bd2f; padding-bottom: 11pt; margin-bottom: 15pt; }
+h1 { font-size: 29pt; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.role { font-size: 12.5pt; font-weight: 600; color: #0b5d3b; margin: 6pt 0 8pt; }
+.contact { color: #33413a; }
+section { display: grid; grid-template-columns: 30mm 1fr; column-gap: 6mm; margin-bottom: 11pt; }
+section > div { min-width: 0; }
+h2 { font-size: 11pt; line-height: 1.3; font-weight: 700; color: #0b5d3b; }
+h3 { font-size: 10.6pt; line-height: 1.35; font-weight: 700; }
+.item { break-inside: avoid; }
+.item + .item { margin-top: 7pt; }
+.meta { color: #4c5a52; }
+.meta a { color: #0b5d3b; font-weight: 600; }
+ul { padding-left: 11pt; margin-top: 2pt; }
+li + li { margin-top: 1.5pt; }
+li::marker { color: #e39a1c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ahmed Elmorsy</h1>
+  <p class="role">GIS Analyst and Full-Stack Developer</p>
+  <p class="contact">Mansoura, Egypt (remote) | +20 101 784 0475 | <a href="mailto:ahmed.elmorssy.work@gmail.com">ahmed.elmorssy.work@gmail.com</a><br>
+  <a href="https://ahmedelmorsyy.github.io/Portfolio/">ahmedelmorsyy.github.io/Portfolio</a> | <a href="https://www.linkedin.com/in/ahmed-elmorsy-787b28392/">linkedin.com/in/ahmed-elmorsy-787b28392</a> | <a href="https://github.com/ahmedelmorsyy">github.com/ahmedelmorsyy</a></p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <div><p>GIS and remote sensing graduate who also builds software. I turn satellite imagery into validated maps with Google Earth Engine, ArcGIS Pro and Python, and I build the web maps, online stores and apps that put them to use. Five mapping projects published with code and data, and a bilingual Arabic and English store live in production. Available now for remote work.</p></div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div>
+    <div class="item">
+      <h3>Co-Founder and Full-Stack Developer, Datagris</h3>
+      <p class="meta">Early-stage GIS and software startup, Egypt | Part-time | Jun 2026 – Present</p>
+      <ul>
+        <li>Build web and mobile applications, GIS analyses and client websites with React, Flutter, Express, SQLite, PostgreSQL and Google Earth Engine.</li>
+        <li>Run client projects end to end: requirements, scope, Figma reviews, development, deployment and support.</li>
+        <li>Built the company website, brand identity and an internal contract-signing portal.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Surveying Trainee (Apprenticeship), Immortal Surveying</h3>
+      <p class="meta">Mansoura, Egypt | Jan 2025 – Jun 2025</p>
+      <ul>
+        <li>Carried out land surveying and leveling with a total station.</li>
+        <li>Prepared site maps in AutoCAD and Civil 3D, and processed field data in Excel and Surfer.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>GIS and remote sensing projects</h2>
+  <div>
+    <div class="item">
+      <h3>Farmland Change in the Farafra Depression, 1990–2024</h3>
+      <p class="meta">Google Earth Engine, Landsat 5/7/8/9, Random Forest, Leaflet | <a href="https://ahmedelmorsyy.github.io/Portfolio/explorer.html#farafra">Map</a> | <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/02_Farafra_Agricultural_Change_1990_2024">Code</a></p>
+      <ul>
+        <li>Mapped cultivated land for six dates and measured growth from 12.9 km² to 537.8 km².</li>
+        <li>Checked the 2024 map on 200 independent points: 91% accuracy, Kappa 0.82.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Solar Farm Site Suitability, Egypt</h3>
+      <p class="meta">Google Earth Engine, Random Forest, ArcGIS Pro, scikit-learn | <a href="https://ahmedelmorsyy.github.io/Portfolio/explorer.html#solar">Map</a> | <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/01_Solar_Site_Suitability_Egypt">Code</a></p>
+      <ul>
+        <li>Built a national five-class map from 8 criteria plus hard exclusions, and shortlisted 10 sites near the grid.</li>
+        <li>The model reproduces an expert suitability score with 93.5% hold-out accuracy (Kappa 0.87), and 92.3% under spatial block cross-validation.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Qattara Depression Development Assessment</h3>
+      <p class="meta">Google Earth Engine, weakly supervised Random Forest, SRTM, MODIS | <a href="https://ahmedelmorsyy.github.io/Portfolio/explorer.html#qattara">Map</a> | <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/03_Qattara_Depression_Development">Code</a></p>
+      <ul>
+        <li>Assessed about 20,000 km² with four models: landforms, environmental change, hazard and water flow, and development suitability.</li>
+        <li>The landform model reached 90.7% accuracy (Kappa 0.883) on independent validation.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Secondary School Access, Port Said</h3>
+      <p class="meta">Python, GeoPandas, PySAL, Getis-Ord Gi*, Moran's I, GWR | <a href="https://ahmedelmorsyy.github.io/Portfolio/explorer.html#portsaid">Map</a> | <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/04_PortSaid_Schools_Spatial_Statistics">Code</a></p>
+      <ul><li>Ranked 11 districts by need for school places, using 42 schools and 749,371 residents.</li></ul>
+    </div>
+    <div class="item">
+      <h3>Endemic Disease Mapping, Belqas (team project)</h3>
+      <p class="meta">Python, PySAL, ArcGIS Pro, Getis-Ord Gi* | <a href="https://ahmedelmorsyy.github.io/Portfolio/explorer.html#belqas">Map</a> | <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/05_Belqas_Healthcare_Disease_SDSS">Code</a></p>
+      <ul><li>Mapped 12 diseases across 31 local units, feeding the team's choice of 3 hospital sites.</li></ul>
+    </div>
+    <div class="item">
+      <h3>Agricultural Facility Monitoring</h3>
+      <p class="meta">Google Earth Engine, Sentinel-1 SAR, Sentinel-2, ArcGIS Pro, Python</p>
+      <ul><li>Built a 30-day change check for a 114 ha site with 520 silos, and automated the ArcGIS Pro project with Python.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Software projects</h2>
+  <div>
+    <div class="item">
+      <h3>D-Glow Station, bilingual beauty store (live)</h3>
+      <p class="meta">React, Vite, Express, SQLite | <a href="https://d-glow-station.com/">d-glow-station.com</a></p>
+      <ul>
+        <li>Built and launched an Arabic (right-to-left) and English store for Korean skincare.</li>
+        <li>Search by product, brand, skin concern or ingredient; three-step guest checkout; order emails; out-of-stock alerts.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Reusable Store Template</h3>
+      <p class="meta">React, Node.js, SQLite, nginx, PM2, Figma | 2026</p>
+      <ul><li>Storefront, admin panel and API that take their name, domain, colours and text from one file. Being adapted for a paying client from approved Figma designs.</li></ul>
+    </div>
+    <div class="item">
+      <h3>Datagris Store, point-of-sale and inventory app</h3>
+      <p class="meta">Flutter, Provider, Hive | 2026</p>
+      <ul>
+        <li>Arabic retail app with barcode scanning, held invoices, returns, supplier accounts, shift closing and reports.</li>
+        <li>Moved it from an older web app to Flutter. Each release passes static analysis and 80 automated tests.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Contract Signing Portal</h3>
+      <p class="meta">PHP | 2026</p>
+      <ul><li>Clients read and sign through a private link. The contract is sealed with a timestamp, IP address and SHA-256 fingerprint, then emailed to both parties.</li></ul>
+    </div>
+    <div class="item">
+      <h3>Datagris Sport, academy management system (team project)</h3>
+      <p class="meta">React, TypeScript, Express, PostgreSQL | 2026</p>
+      <ul><li>Set up the monorepo, folder ownership and delivery sequence for a system covering members, attendance, subscriptions, payments and reports.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div>
+    <p><b>GIS and mapping:</b> ArcGIS Pro, QGIS, Google Earth Engine, cartography, geodatabase design, spatial analysis</p>
+    <p><b>Remote sensing:</b> Landsat, Sentinel-1 SAR, Sentinel-2, LiDAR, NDVI, SAVI, EVI, NDWI, image classification, change detection, accuracy assessment</p>
+    <p><b>Spatial statistics and machine learning:</b> Random Forest, weakly supervised learning, suitability modelling, spatial cross-validation, Getis-Ord Gi*, Moran's I, GWR</p>
+    <p><b>Programming and web:</b> Python (GeoPandas, PySAL, scikit-learn), JavaScript, React, Express, REST APIs, HTML, CSS, SQLite, PostgreSQL, PHP, Leaflet, Arabic RTL interfaces</p>
+    <p><b>Mobile and design:</b> Flutter (Dart), Figma</p>
+    <p><b>Surveying and CAD:</b> total station, leveling, AutoCAD, Civil 3D, Surfer, Excel</p>
+    <p><b>Currently learning:</b> generative AI applications with LangChain, prompt engineering</p>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div>
+    <h3>B.A. in Surveying, Cartography and GIS</h3>
+    <p class="meta">Faculty of Arts, Mansoura University, Egypt | 2022 – 2026</p>
+  </div>
+</section>
+
+<section>
+  <h2>Certificates</h2>
+  <div>
+    <p><a href="https://www.coursera.org/account/accomplishments/specialization/Z8CHO5F8Q8XX">Satellite Imagery, Remote Sensing &amp; Machine Learning Specialization</a>, 8 courses, Coursera, May 2026</p>
+    <p><a href="https://www.coursera.org/account/accomplishments/specialization/W8CE1FP28YR9">Geographic Information Systems (GIS) Specialization</a>, 4 courses, UC Davis, Jan 2026</p>
+    <p><a href="https://www.coursera.org/account/accomplishments/verify/2K1J8HLFQJZX">GIS: Geographic Information Systems for Sustainability</a>, University of Michigan, Jan 2026</p>
+    <p><a href="https://www.coursera.org/account/accomplishments/verify/K5W3EVF2XJJO">Develop Generative AI Applications: Get Started</a>, IBM, Sep 2026</p>
+    <p><a href="https://www.coursera.org/account/accomplishments/verify/ALMMFDDSTV1U">Python for Data Science, AI &amp; Development</a>, IBM, Jan 2026</p>
+    <p><a href="https://www.coursera.org/account/accomplishments/verify/Y3B2HLT6X5OR">Python Project for Data Science</a>, IBM, Jan 2026</p>
+  </div>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <div><p>Arabic (native), English (C1, professional working proficiency)</p></div>
+</section>
+</body>
+</html>

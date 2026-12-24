@@ -1,6 +1,5 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import '@tabler/icons-webfont/dist/tabler-icons.css';
 import './explorer.css';
 
 const REPO = 'https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/';
@@ -20,10 +19,9 @@ function getJSON(file) {
 
 /* ------------------------------------------------------------------ theme */
 const html = document.documentElement;
-const themeIcon = $('#themeIcon');
 function applyTheme(t) {
   html.setAttribute('data-theme', t);
-  themeIcon.className = t === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
+  $('#themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
   try { localStorage.setItem('theme', t); } catch (e) { /* storage unavailable */ }
   if (currentBaseKind !== 'imagery') setBase('carto');
 }
@@ -70,8 +68,8 @@ function renderPanel({ title, sub, text, stats = [], controls = '', legend = '',
     ${legend ? `<h2>Legend</h2><div class="ex-legend" id="legend">${legend}</div>` : ''}
     ${note ? `<div class="ex-note">${note}</div>` : ''}
     <div class="ex-links">
-      <a href="${REPO}${folder}" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Code, data &amp; case study</a>
-      <a href="./index.html#projects"><i class="ti ti-layout-grid"></i> All projects</a>
+      <a href="${REPO}${folder}" target="_blank" rel="noopener">Code, data &amp; case study</a>
+      <a href="./index.html#maps">All projects</a>
     </div>`;
   panel.scrollTop = 0;
 }
@@ -93,8 +91,8 @@ const RDYLGN = ['#d73027', '#fc8d59', '#fee08b', '#91cf60', '#1a9850'];
 const ORANGES = ['#fff5eb', '#fdd0a2', '#fd8d3c', '#e6550d', '#8c2d04'];
 
 /* ================================================================== SOLAR */
-const SOLAR_CLASSES = [['#e8452c', 'Unsuitable / excluded'], ['#f5a623', 'Low'], ['#f2e94e', 'Moderate'],
-  ['#8cc63f', 'High'], ['#1a7f37', 'Very high']];
+const SOLAR_CLASSES = [['#c4c6be', 'Unsuitable / excluded'], ['#fbe08a', 'Low'], ['#e39a1c', 'Moderate'],
+  ['#5fa36a', 'High'], ['#0b5d3b', 'Very high']];
 async function showSolar() {
   setBase('carto');
   renderPanel({
@@ -140,7 +138,7 @@ async function showFarafra() {
                  <div style="text-align:right"><b id="farArea" style="font-size:20px">–</b> km²<br><span id="farGrowth" style="font-size:12px;color:var(--ink-mute)"></span></div></div>
                <input type="range" id="farSlider" min="0" max="5" step="1" value="5" aria-label="Year">
                <div class="ex-ticks">${YEARS.map((y) => `<span>${y}</span>`).join('')}</div>
-               <div class="ex-row"><button class="ex-btn" id="farPlay"><i class="ti ti-player-play"></i> Play</button>
+               <div class="ex-row"><button class="ex-btn" id="farPlay">Play</button>
                <label><input type="checkbox" id="farBase" checked> Show 1990 farmland</label></div>`,
     legend: legendRows([['#22c55e', 'Cultivated land, selected year'], ['#facc15', 'Cultivated land, 1990']]) +
       `<div>${sw('transparent;border:2px dashed #fff', '')}Farafra Depression boundary</div>`,
@@ -172,11 +170,11 @@ async function showFarafra() {
   $('#farSlider').oninput = (e) => show(+e.target.value);
   $('#farBase').onchange = () => show(+$('#farSlider').value);
   let timer = null;
-  const stop = () => { clearInterval(timer); timer = null; $('#farPlay').innerHTML = '<i class="ti ti-player-play"></i> Play'; };
+  const stop = () => { clearInterval(timer); timer = null; $('#farPlay').innerHTML = 'Play'; };
   $('#farPlay').onclick = () => {
     if (timer) return stop();
     let i = 0; $('#farSlider').value = 0; show(0);
-    $('#farPlay').innerHTML = '<i class="ti ti-player-pause"></i> Pause';
+    $('#farPlay').innerHTML = 'Pause';
     timer = setInterval(() => { i += 1; if (i >= YEARS.length) return stop(); $('#farSlider').value = i; show(i); }, 1300);
   };
   show(5);
@@ -185,8 +183,8 @@ async function showFarafra() {
 
 /* ================================================================== QATTARA */
 const QMODELS = {
-  m4: { name: 'M4 Development suitability', classes: [['#1b5e20', 'Highly suitable'], ['#66bb6a', 'Moderately suitable'],
-    ['#ffc107', 'Low suitability'], ['#e65100', 'Unsuitable (incl. sabkha)'], ['#b71c1c', 'Hazardous']] },
+  m4: { name: 'M4 Development suitability', classes: [['#0b5d3b', 'Highly suitable'], ['#5fa36a', 'Moderately suitable'],
+    ['#e39a1c', 'Low suitability'], ['#c4c6be', 'Unsuitable (incl. sabkha)'], ['#b3261e', 'Hazardous']] },
   m1: { name: 'M1 Geomorphology', classes: [['#d9d9d9', 'Sabkha (salt flat)'], ['#fdd49e', 'Sand dunes'], ['#8c6d31', 'Rocky plateau'],
     ['#c7e9c0', 'Sedimentary plains'], ['#7f2704', 'Escarpments / slopes'], ['#4292c6', 'Drainage / wadis']] },
   m2: { name: 'M2 Environmental change', classes: [['#1a9850', 'Stable'], ['#fee08b', 'Moderate change'], ['#f46d43', 'High change'], ['#a50026', 'Severe change']] },

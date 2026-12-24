@@ -1,1026 +1,203 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ahmed Elmorsy - GIS &amp; Remote Sensing Specialist, Spatial AI Analyst, and Vibe Coder based in Egypt. Specializing in ArcGIS Pro, Google Earth Engine, Random Forest Machine Learning, and Spatial Statistics.">
-  <title>Ahmed Elmorsy | GIS Analyst, Spatial AI &amp; Vibe Coder</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Ahmed Elmorsy | Maps and web apps</title>
+  <meta name="description" content="GIS analyst and full-stack developer in Mansoura, Egypt. Validated maps from satellite data, and bilingual Arabic and English web apps.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ahmed Elmorsy | Maps and web apps">
+  <meta property="og:description" content="Validated maps from satellite data, and bilingual Arabic and English web apps.">
+  <meta property="og:url" content="https://ahmedelmorsyy.github.io/Portfolio/">
+  <meta property="og:image" content="https://ahmedelmorsyy.github.io/Portfolio/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (e) {}</script>
   <script type="module" src="./main.js"></script>
-  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-
-  <!-- Linen grain overlay -->
-  <div class="grain"></div>
-
-  <!-- Navigation Header -->
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a href="#home" class="brand">
-        <span class="brand__mark"></span>
-        <span class="brand__name">Ahmed<span>.Elmorsy</span></span>
-      </a>
-      <nav class="nav">
-        <a href="#about" class="nav-link" data-i18n="nav-about">About</a>
-        <a href="#projects" class="nav-link" data-i18n="nav-projects">Projects</a>
-        <a href="./explorer.html" class="nav-link" data-i18n="nav-explorer">Map Explorer</a>
-        <a href="#skills" class="nav-link" data-i18n="nav-skills">Skills</a>
-        <a href="#certificates" class="nav-link" data-i18n="nav-certificates">Certificates</a>
-        <a href="#services" class="nav-link" data-i18n="nav-services">Services</a>
-        <a href="#contact" class="nav-link" data-i18n="nav-contact">Contact</a>
-      </nav>
-      <div class="topbar-actions">
-        <!-- Theme Toggle -->
-        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme">
-          <i id="themeToggleIcon" class="ti ti-moon"></i>
-        </button>
-        <!-- Language Toggle -->
-        <button class="lang-toggle-btn" id="langToggle" aria-label="Toggle Language / تغيير اللغة">
-          <i class="ti ti-world"></i>
-          <span id="langLabel">العربية</span>
-        </button>
-      </div>
-    </div>
+  <header class="top wrap">
+    <a class="name" href="#top" data-ar="أحمد المرسي">Ahmed Elmorsy</a>
+    <nav aria-label="Main">
+      <a href="#maps" data-ar="الخرائط">Maps</a>
+      <a href="#software" data-ar="البرمجيات">Software</a>
+      <a href="#about" data-ar="عني">About</a>
+      <a href="#contact" data-ar="تواصل">Contact</a>
+    </nav>
+    <button id="theme" type="button">Dark</button>
+    <button id="lang" type="button" lang="ar">العربية</button>
   </header>
 
-  <!-- 1. HERO SECTION -->
-  <section class="hero" id="home">
-    <div class="hero__media">
-      <div class="hero__img-wrap">
-        <!-- Abstract high-end glowing satellite earth rendering -->
-        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072" alt="A glowing abstract satellite rendering of planet earth in light grid patterns">
+  <main id="top">
+    <section class="hero">
+      <div class="map" role="img" aria-label="Map of farmland in the Farafra Depression, 1990 to 2024">
+        <img src="./img/farafra-area.webp" alt="" width="2400" height="1384"><img src="./img/farafra-1990.webp" data-year="1990" alt="" width="2400" height="1384"><img src="./img/farafra-2000.webp" data-year="2000" alt="" width="2400" height="1384"><img src="./img/farafra-2010.webp" data-year="2010" alt="" width="2400" height="1384"><img src="./img/farafra-2015.webp" data-year="2015" alt="" width="2400" height="1384"><img src="./img/farafra-2020.webp" data-year="2020" alt="" width="2400" height="1384"><img src="./img/farafra-2024.webp" data-year="2024" alt="" width="2400" height="1384" class=on>
       </div>
-      <div class="hero__veil"></div>
-      <div class="hero__beam"></div>
-    </div>
-    <div class="container-xl hero__inner hero__inner--centered">
-      <div class="hero__content">
-        <div class="hero__label fade-up" data-i18n="hero-label">GIS &amp; Remote Sensing Specialist <span></span> Spatial AI &amp; Vibe Coder</div>
-        <h1 class="hero__title fade-up delay-1" id="heroNameTitle">Ahmed <span class="name-accent">Elmorsy</span></h1>
-        <p class="hero__tag fade-up delay-2" data-i18n="hero-tag">I translate complex spatial datasets into empirical intelligence and high-fidelity web applications. Specialized in ArcGIS Pro, Google Earth Engine, Random Forest Spatial ML, and Vibe Coding.</p>
-        
-        <!-- Direct Quick Contact Badges in Hero -->
-        <div class="hero-quick-contacts fade-up delay-2">
-          <a href="tel:+201071840475" class="hero-quick-link"><i class="ti ti-phone"></i> +20 107 184 0475</a>
-          <a href="https://wa.me/201071840475" target="_blank" rel="noopener" class="hero-quick-link whatsapp-glow"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
-          <a href="mailto:a.sayed1543@gmail.com" class="hero-quick-link"><i class="ti ti-mail"></i> Email</a>
-          <a href="https://www.linkedin.com/in/ahmed-elmorsy-787b28392/" target="_blank" rel="noopener" class="hero-quick-link"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <div class="say wrap">
+        <h1 data-ar="أصنع خرائط من بيانات الأقمار الصناعية، وأبني تطبيقات ويب">I make maps from satellite data, and build web apps</h1>
+        <p data-ar="أنا أحمد المرسي، محلل نظم معلومات جغرافية ومطور ويب من المنصورة. أعمل عن بُعد بالعربية والإنجليزية.">I’m Ahmed Elmorsy, a GIS analyst and full-stack developer in Mansoura, Egypt. I work remotely, in Arabic and English.</p>
+        <div class="go">
+          <a class="btn solid" href="#contact" data-ar="تواصل معي">Contact me</a>
+          <a class="btn" href="./Ahmed_Elmorsy_CV.pdf" data-ar="حمّل السيرة الذاتية">Download CV</a>
         </div>
-
-        <div class="hero-ctas fade-up delay-3">
-          <a href="#projects" class="hero__cta primary">
-            <span data-i18n="hero-cta-projects">Explore Case Studies</span>
-            <span class="arrow">→</span>
-          </a>
-          <a href="#contact" class="hero__cta">
-            <span data-i18n="hero-cta-contact">Get In Touch</span>
-          </a>
-        </div>
-        <div class="hero__scroll fade-up delay-4">
-          <span data-i18n="hero-scroll">scroll</span>
-          <div class="hero__scrollline"></div>
+        <div class="years">
+          <div class="now"><b id="yearNow">2024</b><span id="areaNow">537.8 km² of farmland</span></div>
+          <div class="row"><input id="year" type="range" min="0" max="5" step="1" value="5" aria-label="Year"><button id="play" type="button">Play</button></div>
+          <p data-ar="الفرافرة في الصحراء الغربية. الأخضر أراضٍ مروية رسمتها من صور Landsat. تطابقت خريطة 2024 مع 91% من 200 نقطة راجعتها بالعين. &lt;a href=&quot;./explorer.html#farafra&quot;&gt;استكشفها&lt;/a&gt;">Farafra, in Egypt’s Western Desert. Green is irrigated land I mapped from Landsat images. The 2024 map matched 91% of 200 points I checked by eye. <a href="./explorer.html#farafra">Explore it</a></p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 2. ABOUT SECTION -->
-  <section class="about" id="about">
-    <div class="container-xl about__grid">
-      <div class="about__text fade-up">
-        <span class="section-label" data-i18n="about-label">01 · About</span>
-        <h2 class="section-title" data-i18n="about-title">Translating data<br><em>into spatial intelligence.</em></h2>
-        <p class="section-lead" data-i18n="about-lead">A GIS Analyst, Remote Sensing Specialist, and Vibe Coder bridging spatial science with AI-assisted software development.</p>
-        <p data-i18n="about-p1">I build advanced geospatial analytical pipelines and interactive web solutions utilizing ArcGIS Pro, Google Earth Engine, Python, and Vibe Coding workflows. My focus is on delivering rigorous spatial statistics, remote sensing change detection, and data-driven decision support systems.</p>
-        <p data-i18n="about-p2">From monitoring NDVI crop health indices utilizing Landsat &amp; Sentinel satellite data to implementing spatial machine learning models, I develop geospatial solutions with precision and visual excellence.</p>
+    <section class="band wrap" id="maps">
+      <div class="head">
+        <h2 data-ar="أربعة أسئلة أخرى إجاباتها على الخريطة">Four more questions, answered on a map</h2>
+        <p data-ar="لكل خريطة نسخة تفاعلية، ومعها الكود والبيانات.">Each one links to an interactive version, and to the code and data behind it.</p>
       </div>
 
-      <div class="stats__grid fade-up delay-2">
-        <div class="stat-card">
-          <i class="ti ti-map-pin-cog"></i>
-          <div class="num">4</div>
-          <div class="label" data-i18n="stat-1">Years of GIS &amp; surveying study</div>
+      <article class="case solar">
+        <div class="plate">
+          <img src="./img/solar.webp" width="1210" height="1077" loading="lazy" alt="Map of Egypt graded by suitability for solar farms; the best land runs along the west side of the Nile Valley.">
+          <ul class="key"><li><i style="--c:#0b5d3b"></i><span data-ar="عالية جدًا">Very high</span></li><li><i style="--c:#5fa36a"></i><span data-ar="عالية">High</span></li><li><i style="--c:#e39a1c"></i><span data-ar="متوسطة">Moderate</span></li><li><i style="--c:#fbe08a"></i><span data-ar="منخفضة">Low</span></li><li><i style="--c:#c4c6be"></i><span data-ar="غير ملائمة أو مستبعدة">Unsuitable or excluded</span></li></ul>
         </div>
-        <div class="stat-card">
-          <i class="ti ti-layout-dashboard"></i>
-          <div class="num">5</div>
-          <div class="label" data-i18n="stat-2">Documented case studies</div>
+        <div class="text">
+          <h3 data-ar="أين تبني مصر محطات الطاقة الشمسية؟">Where should Egypt build solar farms?</h3>
+          <p data-ar="أفضل الأراضي في الصحراء الغربية بمحاذاة وادي النيل، وحول أسوان وشرق العوينات، وعلى خليج السويس. واخترت عشرة مواقع قريبة من شبكة الجهد العالي.">The strongest land lies in the Western Desert beside the Nile Valley, around Aswan and East Oweinat, and along the Gulf of Suez. I shortlisted ten sites close to the high-voltage grid.</p>
+          <p data-ar="توازن الخريطة بين الإشعاع والحرارة والرياح والتضاريس والسكان والقرب من الطرق والشبكة على خلايا 5 كم، بنموذج Random Forest في Google Earth Engine.">The map weighs sun, heat, wind, terrain, population, roads and grid distance on a 5 km grid, using a Random Forest in Google Earth Engine.</p>
+          <details>
+            <summary data-ar="كيف تحققت منها، وما الذي لا تقوله">How I checked it, and what it can’t tell you</summary>
+            <p data-ar="دقة 93.5% على عينات اختبار مستقلة (كابا 0.87)، و92.3% عند استبعاد مناطق كاملة. التصنيفات مأخوذة من نموذج تقييم خبير، فالأرقام تقيس مدى محاكاة الخريطة لهذا النموذج، وليست قياسات ميدانية.">93.5% accuracy on held-out samples (kappa 0.87), and 92.3% when whole regions were held out. The training labels come from an expert scoring model, so these figures show how well the map reproduces that model. They are not field measurements.</p>
+          </details>
+          <p class="links"><a href="./explorer.html#solar" data-ar="افتح الخريطة التفاعلية">Open the interactive map</a> <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/01_Solar_Site_Suitability_Egypt" data-ar="الكود والبيانات">Code and data</a></p>
         </div>
-        <div class="stat-card">
-          <i class="ti ti-cpu"></i>
-          <div class="num">11</div>
-          <div class="label" data-i18n="stat-3">Random Forest models trained</div>
+      </article>
+
+      <article class="case wide">
+        <div class="plate">
+          <img src="./img/qattara.webp" width="1500" height="999" loading="lazy" alt="Map of the Qattara Depression graded by suitability for development; the northern rim is mostly suitable, the salt flats are not.">
+          <ul class="key"><li><i style="--c:#0b5d3b"></i><span data-ar="ملاءمة عالية">Highly suitable</span></li><li><i style="--c:#5fa36a"></i><span data-ar="متوسطة">Moderate</span></li><li><i style="--c:#e39a1c"></i><span data-ar="منخفضة">Low</span></li><li><i style="--c:#c4c6be"></i><span data-ar="غير ملائمة، أغلبها سبخات">Unsuitable, mostly salt flat</span></li><li><i style="--c:#b3261e"></i><span data-ar="خطرة">Hazardous</span></li></ul>
         </div>
-        <div class="stat-card">
-          <i class="ti ti-device-laptop"></i>
-          <div class="num">6</div>
-          <div class="label" data-i18n="stat-4">Professional certificates</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. PROJECTS SECTION -->
-  <section class="projects" id="projects">
-    <div class="container-xl">
-      <header class="section-head">
-        <span class="section-label fade-up" data-i18n="projects-label">02 · Featured Case Studies</span>
-        <h2 class="section-title fade-up delay-1" data-i18n="projects-title">Spatial intelligence<br><em>&amp; empirical research.</em></h2>
-        <p class="section-lead fade-up delay-2" data-i18n="projects-lead">Five case studies, each with its code, data, validated accuracy and an interactive map.</p>
-        <p class="fade-up delay-2" style="margin-top: 0.9rem;"><a href="./explorer.html" class="project-btn primary-btn" style="display: inline-flex; background: var(--ink); color: var(--cream-bright); border: none;"><i class="ti ti-map-2"></i>&nbsp;<span data-i18n="btn-explorer">Open the Map Explorer</span></a></p>
-      </header>
-
-      <!-- Category Filter Tabs -->
-      <div class="project-filters fade-up delay-3">
-        <button class="filter-btn active" data-filter="all">
-          <i class="ti ti-apps"></i> <span data-i18n="filter-all">All Case Studies</span>
-        </button>
-        <button class="filter-btn" data-filter="ml-gee">
-          <i class="ti ti-brand-google"></i> <span data-i18n="filter-ml">Machine Learning &amp; GEE</span>
-        </button>
-        <button class="filter-btn" data-filter="spatial-stats">
-          <i class="ti ti-chart-dots"></i> <span data-i18n="filter-stats">Spatial Statistics</span>
-        </button>
-        <button class="filter-btn" data-filter="health-gis">
-          <i class="ti ti-heartbeat"></i> <span data-i18n="filter-health">Health &amp; Urban GIS</span>
-        </button>
-      </div>
-
-      <div class="projects__grid" id="projectsGrid">
-
-        <!-- Case study: Solar Energy Site Suitability in Egypt -->
-        <article class="project-card fade-up" data-category="ml-gee" id="project-solar">
-          <div class="project-meta-row">
-            <span class="project-tag"><i class="ti ti-sun"></i> Renewable energy · Spatial AI</span>
-            <span class="project-role-badge"><i class="ti ti-user-check"></i> Own project</span>
+        <div class="text">
+          <div>
+            <h3 data-ar="أي أجزاء منخفض القطارة تصلح للتنمية؟">Which parts of the Qattara Depression could be developed?</h3>
+            <p data-ar="نحو 20,000 كم² من الصحراء تنخفض حتى 133 مترًا تحت مستوى البحر، وبياناتها الميدانية شبه معدومة. أربعة نماذج ترسم أشكال الأرض وتغيرها، ومخاطر المياه والملوحة، والأماكن الممكن البناء عليها.">About 20,000 km² of desert, falling to 133 m below sea level, with almost no field data. Four models map its landforms, how it is changing, where water and salt are a hazard, and where building is feasible.</p>
           </div>
-
-          <h3 class="project-title" style="font-size: 1.55rem; margin-top: 0.75rem; line-height: 1.3;" data-i18n="p1-title">Solar Energy Site Suitability in Egypt</h3>
-          <p class="project-subtitle" style="font-size: 1rem; color: #d97706; font-weight: 600;" data-i18n="p1-sub">Google Earth Engine · Random Forest · Multi-criteria suitability</p>
-          <p class="project-desc" style="font-size: 1rem; line-height: 1.7; color: var(--ink-soft); margin-top: 0.5rem;" data-i18n="p1-desc">A national map of where utility-scale solar farms make sense: 8 criteria plus hard exclusions, a Random Forest trained on 2,000 samples, and 10 shortlisted sites next to the high-voltage grid.</p>
-
-          <div class="project-metrics" style="margin: 1.25rem 0; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
-            <div class="metric-box">
-              <div class="metric-val" style="color: #d97706;">93.5%</div>
-              <div class="metric-lbl" data-i18n="p1-m1-lbl">Hold-out accuracy</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #d97706;">0.87</div>
-              <div class="metric-lbl" data-i18n="p1-m2-lbl">Kappa</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #d97706;">92.3%</div>
-              <div class="metric-lbl" data-i18n="p1-m3-lbl">Spatial block CV</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #d97706;">10</div>
-              <div class="metric-lbl" data-i18n="p1-m4-lbl">Shortlisted sites</div>
-            </div>
+          <div>
+            <details>
+            <summary data-ar="كيف تحققت منها، وما الذي لا تقوله">How I checked it, and what it can’t tell you</summary>
+            <p data-ar="بلغت دقة خريطة أشكال الأرض 90.7% على نقاط مستقلة (كابا 0.883). النماذج الثلاثة الأخرى تتعلم من قواعد خبراء، ولا توجد بيانات ميدانية لاختبارها. نحو 30% ظهر بملاءمة عالية، لكن النسبة تتبع الحدود المختارة، والمفيد هو مكانها.">The landform map reached 90.7% accuracy on independent points (kappa 0.883). The other three learn from expert rules, and I have no field data to test them against. About 30% comes out as highly suitable, but that share depends on the thresholds chosen. The useful part is where it is.</p>
+          </details>
+            <p class="links"><a href="./explorer.html#qattara" data-ar="افتح الخريطة التفاعلية">Open the interactive map</a> <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/03_Qattara_Depression_Development" data-ar="الكود والبيانات">Code and data</a></p>
           </div>
+        </div>
+      </article>
 
-          <div class="project-tech" style="margin: 1rem 0;">
-            <span class="tech-badge tech-gee"><i class="ti ti-brand-google"></i> Google Earth Engine</span>
-            <span class="tech-badge tech-rf"><i class="ti ti-cpu"></i> Random Forest</span>
-            <span class="tech-badge tech-python"><i class="ti ti-brand-python"></i> Python · scikit-learn</span>
-            <span class="tech-badge tech-arcgis"><i class="ti ti-map-2"></i> ArcGIS Pro</span>
+      <div class="pair">
+        <article class="case">
+          <div class="plate">
+            <img src="./img/portsaid.svg" width="700" height="780" loading="lazy" alt="Port Said districts shaded by priority for new school places, with 42 secondary schools marked.">
+            <ul class="key"><li><i style="--c:#fee5d9"></i><span data-ar="أولوية أقل">Lower priority</span></li><li><i style="--c:#a50f15"></i><span data-ar="أولوية أعلى">Higher priority</span></li><li><i class=dot style="--c:#fff"></i><span data-ar="مدرسة">School</span></li></ul>
           </div>
-
-          <div class="project-links" style="margin-top: 1.25rem; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="project-btn primary-btn" href="./explorer.html#solar" style="background: #d97706; color: #fff; border: none; font-weight: 700;">
-              <i class="ti ti-map-search"></i> <span data-i18n="btn-map">Interactive map</span>
-            </a>
-            <a class="project-btn outline-btn" href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/01_Solar_Site_Suitability_Egypt" target="_blank" rel="noopener">
-              <i class="ti ti-brand-github"></i> <span data-i18n="btn-code">Code &amp; data</span>
-            </a>
-            <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#solarCaseStudyDetails">
-              <i class="ti ti-layout-sidebar-right-expand"></i>
-              <span class="btn-text" data-i18n="btn-view-case-study">View Case Study</span>
-            </button>
-          </div>
-
-          <div id="solarCaseStudyDetails" class="case-study-details-content" style="display: none; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
-            <figure style="margin: 0 0 1.25rem;">
-              <img src="./img/solar.jpg" alt="Solar Energy Site Suitability in Egypt: main map" loading="lazy" style="width: 100%; border-radius: 12px; border: 1px solid var(--line);">
-            </figure>
-            <h4 style="font-size: 1.05rem; color: #d97706; margin-bottom: 0.4rem;"><i class="ti ti-help-circle"></i> Problem</h4>
-            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 1.1rem;">Picking sites for solar farms one criterion at a time is slow and subjective. The goal was one national, data-driven suitability map that weighs climate, terrain, infrastructure and land constraints together.</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.1rem;">
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-route"></i> Approach</h5>
-                <ol style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Criteria from ERA5-Land, MODIS, SRTM, WorldPop, OpenStreetMap and the national grid, on a common 5 km grid.</li><li>Hard exclusions: protected areas (WDPA), farmland, cities, water and steep slopes.</li><li>Each criterion rescaled to a 0–1 score; an expert-weighted score labels land as suitable or less suitable.</li><li>2,000 stratified samples → Random Forest (100 trees) in Google Earth Engine → 5-class national map.</li><li>Candidate sites filtered by contiguous size and distance to the grid and roads.</li></ol>
-              </div>
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-chart-bar"></i> Results</h5>
-                <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Best land: the Western Desert west of the Nile Valley, around Aswan and East Oweinat, the Gulf of Suez and parts of Sinai.</li><li>Most influential criteria: wind speed, distance to roads, slope and distance to the grid.</li><li>Independent scikit-learn validation: 93.5% (κ 0.87); spatial block CV 92.3%.</li><li>The published GEE script was re-run end to end on public data: 96.7% (κ 0.93).</li></ul>
-              </div>
-            </div>
-            <div style="border-left: 4px solid #d97706; background: var(--line-soft); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.6;">
-              <strong style="color: var(--ink);"><i class="ti ti-info-circle"></i> Honest note:</strong> Labels come from an expert multi-criteria score, so accuracy shows how well the model generalises that expert model nationwide. Spatial block cross-validation, which holds out whole regions, is the stricter test.
-            </div>
-            <div style="text-align: right; margin-top: 1rem;">
-              <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#solarCaseStudyDetails">
-                <i class="ti ti-chevron-up"></i> <span class="btn-text">Collapse Case Study</span>
-              </button>
-            </div>
+          <div class="text">
+            <h3 data-ar="أين تحتاج بورسعيد مقاعد مدرسية أولًا؟">Where does Port Said need school places first?</h3>
+            <p data-ar="بورفؤاد، ثم الجنوب 2 والجنوب. قارنت 42 مدرسة ثانوية بـ 749,371 نسمة من حيث المقاعد ومسافة المشي والأمية. نحو 100,000 شخص يسكنون على بُعد أكثر من 1.5 كم من أي مدرسة منها.">Port Fuad, then Al-Ganoub 2 and Al-Ganoub. I compared 42 secondary schools with 749,371 residents on seats, walking distance and illiteracy. About 100,000 people live more than 1.5 km from any of them.</p>
+            <details>
+            <summary data-ar="كيف تحققت منها، وما الذي لا تقوله">How I checked it, and what it can’t tell you</summary>
+            <p data-ar="إعادة تحليل مستقلة بلغة Python باختبارات البؤر الساخنة والانحدار الموزون جغرافيًا. الموقع يفسر القليل من التكدس (R² لا يتجاوز 0.23)، فالترتيب يخص سهولة الوصول وليس سبب امتلاء الفصول.">An independent re-analysis in Python with hot-spot tests and geographically weighted regression. Location explains little of the crowding (R² 0.23 at best), so the ranking is about access, not about why classes are full.</p>
+          </details>
+            <p class="links"><a href="./explorer.html#portsaid" data-ar="افتح الخريطة التفاعلية">Open the interactive map</a> <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/04_PortSaid_Schools_Spatial_Statistics" data-ar="الكود والبيانات">Code and data</a></p>
           </div>
         </article>
-
-        <!-- Case study: Farafra Depression: 34 Years of Farmland -->
-        <article class="project-card fade-up delay-1" data-category="ml-gee" id="project-farafra">
-          <div class="project-meta-row">
-            <span class="project-tag"><i class="ti ti-plant-2"></i> Remote sensing · Change detection</span>
-            <span class="project-role-badge"><i class="ti ti-user-check"></i> Own project</span>
+        <article class="case">
+          <div class="plate">
+            <img src="./img/belqas.svg" width="700" height="942" loading="lazy" alt="Local units of Belqas shaded by how many of 12 endemic diseases are reported, from 3 to 7.">
+            <ul class="key"><li><i style="--c:#fee5d9"></i><span data-ar="3 أمراض مسجلة">3 diseases reported</span></li><li><i style="--c:#a50f15"></i><span data-ar="7 أمراض">7 diseases</span></li></ul>
           </div>
-
-          <h3 class="project-title" style="font-size: 1.55rem; margin-top: 0.75rem; line-height: 1.3;" data-i18n="p4-title">Farafra Depression: 34 Years of Farmland</h3>
-          <p class="project-subtitle" style="font-size: 1rem; color: #15803d; font-weight: 600;" data-i18n="p4-sub">Landsat time series · Random Forest · Change detection · Web map</p>
-          <p class="project-desc" style="font-size: 1rem; line-height: 1.7; color: var(--ink-soft); margin-top: 0.5rem;" data-i18n="p4-desc">Cultivated land mapped for six dates from 1990 to 2024 with a Random Forest on Landsat 5/7/8/9, validated on 200 independent points and published as an interactive time-slider map.</p>
-
-          <div class="project-metrics" style="margin: 1.25rem 0; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
-            <div class="metric-box">
-              <div class="metric-val" style="color: #15803d;">+4,056%</div>
-              <div class="metric-lbl" data-i18n="p4-m1-lbl">Cultivated land growth</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #15803d;">537.8 km²</div>
-              <div class="metric-lbl" data-i18n="p4-m2-lbl">Farmland in 2024</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #15803d;">91%</div>
-              <div class="metric-lbl" data-i18n="p4-m3-lbl">Map accuracy</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #15803d;">0.82</div>
-              <div class="metric-lbl" data-i18n="p4-m4-lbl">Kappa</div>
-            </div>
-          </div>
-
-          <div class="project-tech" style="margin: 1rem 0;">
-            <span class="tech-badge tech-gee"><i class="ti ti-brand-google"></i> Google Earth Engine</span>
-            <span class="tech-badge tech-landsat"><i class="ti ti-satellite"></i> Landsat 5/7/8/9</span>
-            <span class="tech-badge tech-indices"><i class="ti ti-leaf"></i> NDVI · SAVI · NDWI · EVI</span>
-            <span class="tech-badge tech-python"><i class="ti ti-brand-python"></i> Python · Leaflet</span>
-          </div>
-
-          <div class="project-links" style="margin-top: 1.25rem; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="project-btn primary-btn" href="./explorer.html#farafra" style="background: #15803d; color: #fff; border: none; font-weight: 700;">
-              <i class="ti ti-map-search"></i> <span data-i18n="btn-map">Interactive map</span>
-            </a>
-            <a class="project-btn outline-btn" href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/02_Farafra_Agricultural_Change_1990_2024" target="_blank" rel="noopener">
-              <i class="ti ti-brand-github"></i> <span data-i18n="btn-code">Code &amp; data</span>
-            </a>
-            <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#farafraCaseStudyDetails">
-              <i class="ti ti-layout-sidebar-right-expand"></i>
-              <span class="btn-text" data-i18n="btn-view-case-study">View Case Study</span>
-            </button>
-          </div>
-
-          <div id="farafraCaseStudyDetails" class="case-study-details-content" style="display: none; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
-            <figure style="margin: 0 0 1.25rem;">
-              <img src="./img/farafra.jpg" alt="Farafra Depression: 34 Years of Farmland: main map" loading="lazy" style="width: 100%; border-radius: 12px; border: 1px solid var(--line);">
-            </figure>
-            <h4 style="font-size: 1.05rem; color: #15803d; margin-bottom: 0.4rem;"><i class="ti ti-help-circle"></i> Problem</h4>
-            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 1.1rem;">Groundwater-fed center pivots have turned open desert into farmland. The aim was to measure how much, where and how fast over three decades.</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.1rem;">
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-route"></i> Approach</h5>
-                <ol style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Landsat Collection 2 surface reflectance: scale factors, cloud and shadow masking, harmonised bands.</li><li>Annual median composites for 1990, 2000, 2010, 2015, 2020 and 2024.</li><li>Six reflectance bands plus NDVI, SAVI, NDWI and EVI → Random Forest per year.</li><li>Post-classification change detection 1990 → 2024.</li><li>Blind validation: 200 stratified random points interpreted on high-resolution imagery.</li></ol>
-              </div>
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-chart-bar"></i> Results</h5>
-                <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Cultivated land grew from 12.9 to 537.8 km² (+4,056%).</li><li>526.8 km² of new farmland and only 1.9 km² abandoned; the fastest growth came in 2020–2024.</li><li>2024 map: 91% overall accuracy, Kappa 0.82.</li><li>Most disagreements are about definition: fallow pivots vs prepared-but-unplanted plots.</li></ul>
-              </div>
-            </div>
-            <div style="border-left: 4px solid #15803d; background: var(--line-soft); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.6;">
-              <strong style="color: var(--ink);"><i class="ti ti-info-circle"></i> Honest note:</strong> Seven of the 100 &#x27;other&#x27; validation points were farmland, so the mapped area is a conservative figure.
-            </div>
-            <div style="text-align: right; margin-top: 1rem;">
-              <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#farafraCaseStudyDetails">
-                <i class="ti ti-chevron-up"></i> <span class="btn-text">Collapse Case Study</span>
-              </button>
-            </div>
+          <div class="text">
+            <h3 data-ar="أي قرى بلقاس تتحمل العبء المرضي الأكبر؟">Which villages in Belqas carry the most disease?</h3>
+            <p data-ar="رسمت خرائط 12 مرضًا متوطنًا في 31 وحدة محلية. البلهارسيا والعدوى الطفيلية تظهران معًا في أغلب الحالات. هذا الجزء الخاص بي من مشروع فريق اختار بعد ذلك ثلاثة مواقع للتوسع في المستشفيات.">I mapped 12 endemic diseases across 31 local units. Bilharzia and parasitic infections nearly always appear together. This was my part of a team project that went on to pick three sites for hospital expansion.</p>
+            <details>
+            <summary data-ar="كيف تحققت منها، وما الذي لا تقوله">How I checked it, and what it can’t tell you</summary>
+            <p data-ar="السجلات توضح وجود المرض في الوحدة وليس عدد المصابين. العبء غير متجمع مكانيًا بشكل عام (Moran’s I 0.04، p = 0.29)، وتبرز دملاش والمعصرة فقط كبؤرتين محليتين.">The records say whether a disease is present in a unit, not how many people have it. Overall the burden is not clustered (Moran’s I 0.04, p = 0.29); only Damlash and El-Maasara stand out as local hot spots.</p>
+          </details>
+            <p class="links"><a href="./explorer.html#belqas" data-ar="افتح الخريطة التفاعلية">Open the interactive map</a> <a href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/05_Belqas_Healthcare_Disease_SDSS" data-ar="الكود والبيانات">Code and data</a></p>
           </div>
         </article>
-
-        <!-- Case study: Qattara Depression Development Assessment -->
-        <article class="project-card fade-up" data-category="ml-gee" id="project-qattara">
-          <div class="project-meta-row">
-            <span class="project-tag"><i class="ti ti-mountain"></i> GeoAI · Development planning</span>
-            <span class="project-role-badge"><i class="ti ti-user-check"></i> Own project</span>
-          </div>
-
-          <h3 class="project-title" style="font-size: 1.55rem; margin-top: 0.75rem; line-height: 1.3;" data-i18n="p3-title">Qattara Depression Development Assessment</h3>
-          <p class="project-subtitle" style="font-size: 1rem; color: #0f766e; font-weight: 600;" data-i18n="p3-sub">GeoAI · Four weakly supervised Random Forest models</p>
-          <p class="project-desc" style="font-size: 1rem; line-height: 1.7; color: var(--ink-soft); margin-top: 0.5rem;" data-i18n="p3-desc">About 20,000 km² below sea level assessed with four models (geomorphology, environmental change, hazard &amp; water flow and development suitability) trained on expert-rule pseudo-labels in Google Earth Engine.</p>
-
-          <div class="project-metrics" style="margin: 1.25rem 0; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
-            <div class="metric-box">
-              <div class="metric-val" style="color: #0f766e;">~20,000 km²</div>
-              <div class="metric-lbl" data-i18n="p3-m1-lbl">Study area</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #0f766e;">4</div>
-              <div class="metric-lbl" data-i18n="p3-m2-lbl">Random Forest models</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #0f766e;">90.7%</div>
-              <div class="metric-lbl" data-i18n="p3-m3-lbl">Geomorphology accuracy</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #0f766e;">30%</div>
-              <div class="metric-lbl" data-i18n="p3-m4-lbl">Highly suitable</div>
-            </div>
-          </div>
-
-          <div class="project-tech" style="margin: 1rem 0;">
-            <span class="tech-badge tech-gee"><i class="ti ti-brand-google"></i> Google Earth Engine</span>
-            <span class="tech-badge tech-rf"><i class="ti ti-cpu"></i> Weakly supervised RF</span>
-            <span class="tech-badge tech-dem"><i class="ti ti-mountain"></i> SRTM · MERIT Hydro</span>
-            <span class="tech-badge tech-climate"><i class="ti ti-temperature"></i> ERA5 · MODIS</span>
-          </div>
-
-          <div class="project-links" style="margin-top: 1.25rem; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="project-btn primary-btn" href="./explorer.html#qattara" style="background: #0f766e; color: #fff; border: none; font-weight: 700;">
-              <i class="ti ti-map-search"></i> <span data-i18n="btn-map">Interactive map</span>
-            </a>
-            <a class="project-btn outline-btn" href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/03_Qattara_Depression_Development" target="_blank" rel="noopener">
-              <i class="ti ti-brand-github"></i> <span data-i18n="btn-code">Code &amp; data</span>
-            </a>
-            <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#qattaraCaseStudyDetails">
-              <i class="ti ti-layout-sidebar-right-expand"></i>
-              <span class="btn-text" data-i18n="btn-view-case-study">View Case Study</span>
-            </button>
-          </div>
-
-          <div id="qattaraCaseStudyDetails" class="case-study-details-content" style="display: none; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
-            <figure style="margin: 0 0 1.25rem;">
-              <img src="./img/qattara.jpg" alt="Qattara Depression Development Assessment: main map" loading="lazy" style="width: 100%; border-radius: 12px; border: 1px solid var(--line);">
-            </figure>
-            <h4 style="font-size: 1.05rem; color: #0f766e; margin-bottom: 0.4rem;"><i class="ti ti-help-circle"></i> Problem</h4>
-            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 1.1rem;">There is almost no field data for a depression this large and remote, yet any development scenario first needs to know which ground is stable, which is exposed to water and salt hazards, and where building is feasible.</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.1rem;">
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-route"></i> Approach</h5>
-                <ol style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Terrain and hydrology from SRTM and MERIT Hydro (slope, curvature, TWI, SPI, drainage density).</li><li>Landsat indices (NDVI, MSAVI, BSI, salinity), MODIS temperature and evapotranspiration, ERA5-Land rainfall and wind.</li><li>Expert rules create pseudo-labels; stratified sampling; one Random Forest per model.</li><li>M4 combines a development &#x27;goodness&#x27; index with the M3 hazard map.</li></ol>
-              </div>
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-chart-bar"></i> Results</h5>
-                <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Geomorphological model: 90.7% overall accuracy (κ 0.883) on independent validation.</li><li>≈30% of the depression highly suitable for development; ≈8% hazardous.</li><li>Salt flats (sabkha) make up most of the unsuitable land.</li><li>The published GEE script re-runs all four models end to end.</li></ul>
-              </div>
-            </div>
-            <div style="border-left: 4px solid #0f766e; background: var(--line-soft); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.6;">
-              <strong style="color: var(--ink);"><i class="ti ti-info-circle"></i> Honest note:</strong> Hold-out scores on the pseudo-labels (M1 99.7%, M3 99.2%) measure how consistently the models reproduce their rules, not field accuracy. The ~30% share follows from the labelling thresholds; the value of the model is where that land is.
-            </div>
-            <div style="text-align: right; margin-top: 1rem;">
-              <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#qattaraCaseStudyDetails">
-                <i class="ti ti-chevron-up"></i> <span class="btn-text">Collapse Case Study</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case study: Port Said: Where Should New School Capacity Go? -->
-        <article class="project-card fade-up delay-1" data-category="spatial-stats" id="project-portsaid">
-          <div class="project-meta-row">
-            <span class="project-tag"><i class="ti ti-school"></i> Spatial statistics · Urban planning</span>
-            <span class="project-role-badge"><i class="ti ti-user-check"></i> Independent re-analysis</span>
-          </div>
-
-          <h3 class="project-title" style="font-size: 1.55rem; margin-top: 0.75rem; line-height: 1.3;" data-i18n="p2-title">Port Said: Where Should New School Capacity Go?</h3>
-          <p class="project-subtitle" style="font-size: 1rem; color: #4338ca; font-weight: 600;" data-i18n="p2-sub">Python · GeoPandas · PySAL · Gi*, Moran&#x27;s I, GWR</p>
-          <p class="project-desc" style="font-size: 1rem; line-height: 1.7; color: var(--ink-soft); margin-top: 0.5rem;" data-i18n="p2-desc">An open-source re-analysis of 42 secondary schools and 749,371 residents: hot-spot and autocorrelation tests, GWR and a priority index combining seats per resident, walking-distance coverage and illiteracy.</p>
-
-          <div class="project-metrics" style="margin: 1.25rem 0; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
-            <div class="metric-box">
-              <div class="metric-val" style="color: #4338ca;">42</div>
-              <div class="metric-lbl" data-i18n="p2-m1-lbl">Secondary schools</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #4338ca;">749K</div>
-              <div class="metric-lbl" data-i18n="p2-m2-lbl">Residents</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #4338ca;">11</div>
-              <div class="metric-lbl" data-i18n="p2-m3-lbl">Census districts</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #4338ca;">3</div>
-              <div class="metric-lbl" data-i18n="p2-m4-lbl">Priority districts</div>
-            </div>
-          </div>
-
-          <div class="project-tech" style="margin: 1rem 0;">
-            <span class="tech-badge tech-python"><i class="ti ti-brand-python"></i> Python · GeoPandas</span>
-            <span class="tech-badge tech-hotspot"><i class="ti ti-flame"></i> Getis-Ord Gi*</span>
-            <span class="tech-badge tech-stats"><i class="ti ti-chart-dots"></i> Moran&#x27;s I</span>
-            <span class="tech-badge tech-gwr"><i class="ti ti-chart-line"></i> GWR</span>
-          </div>
-
-          <div class="project-links" style="margin-top: 1.25rem; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="project-btn primary-btn" href="./explorer.html#portsaid" style="background: #4338ca; color: #fff; border: none; font-weight: 700;">
-              <i class="ti ti-map-search"></i> <span data-i18n="btn-map">Interactive map</span>
-            </a>
-            <a class="project-btn outline-btn" href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/04_PortSaid_Schools_Spatial_Statistics" target="_blank" rel="noopener">
-              <i class="ti ti-brand-github"></i> <span data-i18n="btn-code">Code &amp; data</span>
-            </a>
-            <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#portsaidCaseStudyDetails">
-              <i class="ti ti-layout-sidebar-right-expand"></i>
-              <span class="btn-text" data-i18n="btn-view-case-study">View Case Study</span>
-            </button>
-          </div>
-
-          <div id="portsaidCaseStudyDetails" class="case-study-details-content" style="display: none; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
-            <figure style="margin: 0 0 1.25rem;">
-              <img src="./img/portsaid.jpg" alt="Port Said: Where Should New School Capacity Go?: main map" loading="lazy" style="width: 100%; border-radius: 12px; border: 1px solid var(--line);">
-            </figure>
-            <h4 style="font-size: 1.05rem; color: #4338ca; margin-bottom: 0.4rem;"><i class="ti ti-help-circle"></i> Problem</h4>
-            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 1.1rem;">Port Said&#x27;s secondary schools serve 11 census districts. Which districts lack capacity, and does classroom crowding cluster in space?</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.1rem;">
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-route"></i> Approach</h5>
-                <ol style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Average Nearest Neighbor for the school pattern.</li><li>Global Moran&#x27;s I on students per class (k = 6, 9,999 permutations).</li><li>Getis-Ord Gi* for crowding hot and cold spots.</li><li>OLS vs GWR (adaptive bandwidth, AICc).</li><li>Priority index = 40% low seats per resident + 35% residents beyond a 1.5 km walk + 25% illiteracy.</li></ol>
-              </div>
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-chart-bar"></i> Results</h5>
-                <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Schools are randomly distributed (ANN ratio 0.92, p = 0.30).</li><li>Crowding hot spots in Al-Munakh and Al-Zohour; cold spots in Port Fuad.</li><li>About 100,000 residents live more than 1.5 km from any secondary school.</li><li>Priority districts: Port Fuad, Al-Ganoub 2 and Al-Ganoub.</li></ul>
-              </div>
-            </div>
-            <div style="border-left: 4px solid #4338ca; background: var(--line-soft); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.6;">
-              <strong style="color: var(--ink);"><i class="ti ti-info-circle"></i> Honest note:</strong> GWR explains little (R² 0.02 → 0.23): crowding is driven by school-level factors, not location. The census 15–19 field is smaller than actual enrolment, so demand is expressed per 1,000 residents.
-            </div>
-            <div style="text-align: right; margin-top: 1rem;">
-              <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#portsaidCaseStudyDetails">
-                <i class="ti ti-chevron-up"></i> <span class="btn-text">Collapse Case Study</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case study: Belqas: Endemic Disease Mapping &amp; Hot Spots -->
-        <article class="project-card fade-up" data-category="health-gis" id="project-belqas">
-          <div class="project-meta-row">
-            <span class="project-tag"><i class="ti ti-heartbeat"></i> Health GIS · Hot-spot analysis</span>
-            <span class="project-role-badge"><i class="ti ti-user-check"></i> Team project · my part: disease mapping</span>
-          </div>
-
-          <h3 class="project-title" style="font-size: 1.55rem; margin-top: 0.75rem; line-height: 1.3;" data-i18n="p5-title">Belqas: Endemic Disease Mapping &amp; Hot Spots</h3>
-          <p class="project-subtitle" style="font-size: 1rem; color: #be123c; font-weight: 600;" data-i18n="p5-sub">Health GIS · Getis-Ord Gi* · Disease co-occurrence</p>
-          <p class="project-desc" style="font-size: 1rem; line-height: 1.7; color: var(--ink-soft); margin-top: 0.5rem;" data-i18n="p5-desc">Presence of 12 endemic diseases across 31 local units of Belqas Center: disease burden, hot spots and co-occurrence. This is the disease component of a team decision-support project for hospital expansion.</p>
-
-          <div class="project-metrics" style="margin: 1.25rem 0; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
-            <div class="metric-box">
-              <div class="metric-val" style="color: #be123c;">12</div>
-              <div class="metric-lbl" data-i18n="p5-m1-lbl">Diseases mapped</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #be123c;">31</div>
-              <div class="metric-lbl" data-i18n="p5-m2-lbl">Local units</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #be123c;">φ 0.92</div>
-              <div class="metric-lbl" data-i18n="p5-m3-lbl">Bilharzia + parasites</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color: #be123c;">3</div>
-              <div class="metric-lbl" data-i18n="p5-m4-lbl">Priority sites (team)</div>
-            </div>
-          </div>
-
-          <div class="project-tech" style="margin: 1rem 0;">
-            <span class="tech-badge tech-python"><i class="ti ti-brand-python"></i> Python · PySAL</span>
-            <span class="tech-badge tech-hotspot"><i class="ti ti-flame"></i> Getis-Ord Gi*</span>
-            <span class="tech-badge tech-arcgis"><i class="ti ti-map-2"></i> ArcGIS Pro</span>
-            <span class="tech-badge tech-network"><i class="ti ti-route"></i> Team: Network Analyst</span>
-          </div>
-
-          <div class="project-links" style="margin-top: 1.25rem; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="project-btn primary-btn" href="./explorer.html#belqas" style="background: #be123c; color: #fff; border: none; font-weight: 700;">
-              <i class="ti ti-map-search"></i> <span data-i18n="btn-map">Interactive map</span>
-            </a>
-            <a class="project-btn outline-btn" href="https://github.com/ahmedelmorsyy/GIS-Portfolio/tree/main/05_Belqas_Healthcare_Disease_SDSS" target="_blank" rel="noopener">
-              <i class="ti ti-brand-github"></i> <span data-i18n="btn-code">Code &amp; data</span>
-            </a>
-            <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#belqasCaseStudyDetails">
-              <i class="ti ti-layout-sidebar-right-expand"></i>
-              <span class="btn-text" data-i18n="btn-view-case-study">View Case Study</span>
-            </button>
-          </div>
-
-          <div id="belqasCaseStudyDetails" class="case-study-details-content" style="display: none; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
-            <figure style="margin: 0 0 1.25rem;">
-              <img src="./img/belqas.jpg" alt="Belqas: Endemic Disease Mapping &amp; Hot Spots: main map" loading="lazy" style="width: 100%; border-radius: 12px; border: 1px solid var(--line);">
-            </figure>
-            <h4 style="font-size: 1.05rem; color: #be123c; margin-bottom: 0.4rem;"><i class="ti ti-help-circle"></i> Problem</h4>
-            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 1.1rem;">Before deciding where to expand healthcare, planners need to know which diseases are widespread, which units carry the most, and whether high-burden units cluster.</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.1rem;">
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-route"></i> Approach</h5>
-                <ol style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>12 diseases × 31 local units (health-directorate records).</li><li>Prevalence, and disease burden per unit.</li><li>Global Moran&#x27;s I and Getis-Ord Gi* (queen contiguity, 9,999 permutations).</li><li>Phi correlation for diseases that occur together.</li></ol>
-              </div>
-              <div style="border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;">
-                <h5 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--ink);"><i class="ti ti-chart-bar"></i> Results</h5>
-                <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft);"><li>Most widespread: parasitic infections (74% of units), bilharzia (71%), hepatitis A (68%).</li><li>Burden of 3–7 diseases per unit; highest in Qalbshoh, Kafr El-Ghanama, El-Samaheya El-Kobra and Madenat Belqas.</li><li>No global clustering (Moran&#x27;s I 0.04, p = 0.29); local hot spots in Damlash and El-Maasara.</li><li>Bilharzia and parasitic infections co-occur almost everywhere (φ 0.92).</li></ul>
-              </div>
-            </div>
-            <div style="border-left: 4px solid #be123c; background: var(--line-soft); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.6;">
-              <strong style="color: var(--ink);"><i class="ti ti-info-circle"></i> Honest note:</strong> My component of a team project. The 3 priority hospital-expansion sites come from the team&#x27;s network and suitability analysis, which built on these results.
-            </div>
-            <div style="text-align: right; margin-top: 1rem;">
-              <button type="button" class="project-btn outline-btn toggle-case-study-btn" data-target="#belqasCaseStudyDetails">
-                <i class="ti ti-chevron-up"></i> <span class="btn-text">Collapse Case Study</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. SKILLS SECTION -->
-  <section class="skills" id="skills">
-    <div class="container-xl">
-      <header class="section-head">
-        <span class="section-label fade-up" data-i18n="skills-label">03 · Toolkit</span>
-        <h2 class="section-title fade-up delay-1" data-i18n="skills-title">Geospatial skills<br><em>&amp; analytical stack.</em></h2>
-        <p class="section-lead fade-up delay-2" data-i18n="skills-lead">Tools and methods used in the case studies above.</p>
-      </header>
-
-      <div class="skills__grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-
-        <div class="skills-card fade-up">
-          <div class="skills-card__head">
-            <i class="ti ti-map-2" style="color: #d97706;"></i>
-            <h3 data-i18n="skill-cat-1">Core GIS &amp; Remote Sensing</h3>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem;">
-            <span class="project-role-badge">ArcGIS Pro</span><span class="project-role-badge">QGIS</span><span class="project-role-badge">Google Earth Engine</span><span class="project-role-badge">Cartography &amp; map layouts</span><span class="project-role-badge">Geodatabase design</span><span class="project-role-badge">Landsat / multispectral</span><span class="project-role-badge">SAR &amp; LiDAR (coursework)</span><span class="project-role-badge">NDVI · SAVI · NDWI · EVI</span><span class="project-role-badge">Image classification</span><span class="project-role-badge">Change detection</span>
-          </div>
+    <section class="band wrap soft" id="software">
+      <div class="shop">
+        <div class="phone"><img src="./img/dglow.webp" width="389" height="1180" loading="lazy" alt="D-Glow Station store on a phone, in Arabic: search, hero image and product categories."></div>
+        <div class="text">
+          <h2 data-ar="متجر تجميل يعمل بالعربية أولًا">A beauty store that works in Arabic first</h2>
+          <p data-ar="D-Glow Station متجر لمنتجات العناية الكورية في مصر. بنيته بالكامل وهو يعمل الآن.">D-Glow Station sells Korean skincare in Egypt. I built the whole thing and it is live.</p>
+          <ul>
+            <li data-ar="عربي وإنجليزي بالكامل، بتصميم حقيقي من اليمين لليسار">Full Arabic and English, with a true right-to-left layout</li>
+            <li data-ar="بحث بالمنتج أو الماركة أو مشكلة البشرة أو المكوّن">Search by product, brand, skin concern or ingredient</li>
+            <li data-ar="شراء بدون حساب في ثلاث خطوات، مع رسائل تأكيد بالبريد">Guest checkout in three steps, with order emails</li>
+            <li data-ar="واجهة React وخادم Express وقاعدة بيانات SQLite">React front end, Express API, SQLite database</li>
+          </ul>
+          <p class="links"><a href="https://d-glow-station.com/" data-ar="زُر المتجر">Visit the store</a></p>
         </div>
-
-        <div class="skills-card fade-up">
-          <div class="skills-card__head">
-            <i class="ti ti-cpu" style="color: #7c3aed;"></i>
-            <h3 data-i18n="skill-cat-2">Spatial Machine Learning</h3>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem;">
-            <span class="project-role-badge">Random Forest</span><span class="project-role-badge">Weakly supervised learning</span><span class="project-role-badge">Training data design</span><span class="project-role-badge">Accuracy assessment (OA, Kappa)</span><span class="project-role-badge">Spatial cross-validation</span><span class="project-role-badge">Site suitability modelling</span><span class="project-role-badge">Blind visual validation</span>
-          </div>
-        </div>
-
-        <div class="skills-card fade-up">
-          <div class="skills-card__head">
-            <i class="ti ti-chart-dots" style="color: #0f766e;"></i>
-            <h3 data-i18n="skill-cat-3">Spatial Statistics</h3>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem;">
-            <span class="project-role-badge">Getis-Ord Gi* hot spots</span><span class="project-role-badge">Moran&#x27;s I</span><span class="project-role-badge">GWR</span><span class="project-role-badge">Average Nearest Neighbor</span><span class="project-role-badge">Network &amp; accessibility analysis</span><span class="project-role-badge">Priority indices</span>
-          </div>
-        </div>
-
-        <div class="skills-card fade-up">
-          <div class="skills-card__head">
-            <i class="ti ti-code" style="color: #2563eb;"></i>
-            <h3 data-i18n="skill-cat-4">Programming &amp; Web</h3>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem;">
-            <span class="project-role-badge">Python (pandas, GeoPandas)</span><span class="project-role-badge">GEE JavaScript API</span><span class="project-role-badge">Leaflet web maps</span><span class="project-role-badge">React · JavaScript</span><span class="project-role-badge">HTML5 · CSS3</span><span class="project-role-badge">Node.js / Express · SQLite</span><span class="project-role-badge">AI-assisted development</span>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+      <ul class="rows">
+        <li><div><h3 data-ar="قالب متاجر">Store template</h3><small data-ar="React وNode.js وSQLite، 2026">React, Node.js, SQLite, 2026</small></div><p data-ar="متجر ولوحة تحكم وخادم، يتغير الاسم والألوان والدومين والنصوص من ملف واحد. أجهزه حاليًا لعميل.">A storefront, admin panel and API that change name, colours, domain and text from one file. I’m adapting it for a client now.</p></li>
+        <li><div><h3 data-ar="Datagris Store">Datagris Store</h3><small data-ar="Flutter، 2026">Flutter, 2026</small></div><p data-ar="تطبيق كاشير ومخزون بالعربية: قراءة باركود وفواتير معلقة ومرتجعات وحسابات موردين وإغلاق ورديات. كل إصدار يجتاز 80 اختبارًا آليًا.">A point-of-sale and stock app in Arabic: barcode scanning, held invoices, returns, supplier accounts and shift closing. 80 automated tests pass on each release.</p></li>
+        <li><div><h3 data-ar="بوابة توقيع العقود">Contract signing portal</h3><small data-ar="PHP، 2026">PHP, 2026</small></div><p data-ar="يفتح العميل رابطًا خاصًا ويقرأ العقد ويوقّع. تختمه الصفحة بالوقت وبصمة SHA-256، ثم ترسله للطرفين.">A client opens a private link, reads the contract and signs. The page seals it with a timestamp and SHA-256 fingerprint, then emails both sides.</p></li>
+        <li><div><h3 data-ar="Datagris Sport">Datagris Sport</h3><small data-ar="مشروع فريق. React وTypeScript وExpress وPostgreSQL، 2026">Team project. React, TypeScript, Express, PostgreSQL, 2026</small></div><p data-ar="نظام إدارة أكاديميات رياضية: أعضاء وحضور واشتراكات ومدفوعات وتقارير. جهزت هيكل المشروع وطريقة عمل الفريق عليه.">Management system for sports academies: members, attendance, subscriptions, payments and reports. I set up the shared codebase and how the team works in it.</p></li>
+      </ul>
+    </section>
 
-  <!-- 4. CERTIFICATES SECTION -->
-  <section class="certificates" id="certificates">
-    <div class="container-xl">
-      <header class="section-head">
-        <span class="section-label fade-up" data-i18n="certs-label">04 · Credentials</span>
-        <h2 class="section-title fade-up delay-1" data-i18n="certs-title">Certified expertise<br><em>&amp; academic milestones.</em></h2>
-        <p class="section-lead fade-up delay-2" data-i18n="certs-lead">Verified professional specializations and academic course achievements from leading global universities and technology leaders via Coursera.</p>
-      </header>
-
-      <!-- Grid for Specializations -->
-      <div class="specializations__grid">
-        
-        <!-- Specialization 1: UC Davis -->
-        <article class="cert-card cert-card--specialization fade-up">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.5rem;">
-            <span class="univ-class-badge badge-ucdavis">
-              <i class="ti ti-school"></i> Top #1 US Public Agriculture &amp; GIS University
-            </span>
-            <div class="cert-card__badge">Specialization</div>
-          </div>
-          
-          <div class="cert-card__head" style="align-items: center; gap: 1.2rem;">
-            <div class="univ-logo-box" title="University of California, Davis Logo">
-              <img src="./logos/ucdavis.svg" alt="UC Davis Official Logo" class="univ-logo-img">
-            </div>
-            <div class="cert-card__title-area">
-              <h3 class="cert-title" data-i18n="c1-title">Geographic Information Systems (GIS)</h3>
-              <span class="cert-issuer" style="font-weight: 600; color: var(--text-main);">
-                <i class="ti ti-certificate"></i> Coursera · University of California, Davis
-              </span>
-            </div>
-          </div>
-          <p class="cert-desc" data-i18n="c1-desc">Comprehensive specialization covering GIS fundamentals, spatial data formats, coordinate reference systems, spatial SQL query creation, and multi-criteria raster analysis.</p>
-          
-          <div class="cert-courses">
-            <h4>Required Curriculum (4 Courses):</h4>
-            <ul class="cert-courses-list">
-              <li><i class="ti ti-circle-check"></i> <span>Fundamentals of GIS</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>GIS Data Formats, Design and Quality</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Geospatial Analysis with ArcGIS Pro</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>GIS Applications Across Industries</span></li>
+    <section class="band wrap" id="about">
+      <div class="about">
+        <div class="text">
+          <h2 data-ar="درست المساحة، ثم تعلمت البرمجة">I studied surveying, then learned to build</h2>
+          <p data-ar="تخصصي هو المساحة والخرائط ونظم المعلومات الجغرافية. تدربت في الموقع على جهاز Total Station، وأعمل الآن على بيانات الأقمار الصناعية وتطوير البرمجيات.">My degree is in surveying, cartography and GIS. I trained on site with a total station, and now I work with satellite data and write software.</p>
+          <p data-ar="أستخدم أدوات البرمجة بالذكاء الاصطناعي وأختبر ما تنتجه. وأتعلم حاليًا بناء مزايا الذكاء الاصطناعي التوليدي بـ LangChain.">I use AI coding tools, and I test what they produce. I’m currently learning to build generative AI features with LangChain.</p>
+          <section>
+            <h3 data-ar="الأدوات">Tools</h3>
+            <ul class="list">
+              <li><span data-ar="الخرائط والصور">Maps and imagery</span>ArcGIS Pro, QGIS, Google Earth Engine, Landsat, Sentinel-1/2</li>
+              <li><span data-ar="التحليل">Analysis</span>Python, GeoPandas, PySAL, scikit-learn, Random Forest</li>
+              <li><span data-ar="الويب والموبايل">Web and mobile</span>React, JavaScript, Leaflet, Express, SQLite, PostgreSQL, PHP, Flutter, Figma</li>
+              <li><span data-ar="المساحة">Surveying</span>Total station, AutoCAD, Civil 3D, Surfer</li>
             </ul>
-          </div>
-          
-          <div class="cert-footer">
-            <span class="cert-date">Completed Jan 2, 2026</span>
-            <a href="https://www.coursera.org/account/accomplishments/specialization/W8CE1FP28YR9" target="_blank" rel="noopener" class="cert-link">
-              <span data-i18n="c-verify">Verify Credential</span>
-              <i class="ti ti-external-link"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Specialization 2: Erasmus University Rotterdam -->
-        <article class="cert-card cert-card--specialization fade-up delay-1">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.5rem;">
-            <span class="univ-class-badge badge-erasmus">
-              <i class="ti ti-satellite"></i> Top 50 European Research University
-            </span>
-            <div class="cert-card__badge">Specialization</div>
-          </div>
-          
-          <div class="cert-card__head" style="align-items: center; gap: 1.2rem;">
-            <div class="univ-logo-box" title="Erasmus University Rotterdam Logo">
-              <img src="./logos/erasmus.svg" alt="Erasmus University Rotterdam Official Logo" class="univ-logo-img">
-            </div>
-            <div class="cert-card__title-area">
-              <h3 class="cert-title" data-i18n="c2-title">Satellite Imagery, Remote Sensing &amp; ML</h3>
-              <span class="cert-issuer" style="font-weight: 600; color: var(--text-main);">
-                <i class="ti ti-certificate"></i> Coursera · Erasmus University Rotterdam
-              </span>
-            </div>
-          </div>
-          <p class="cert-desc" data-i18n="c2-desc">Advanced methodology for acquiring, processing, and analyzing satellite imagery, including 3D LiDAR, SAR radar, multi-spectral data, and machine learning models for earth observation.</p>
-          
-          <div class="cert-courses">
-            <h4>Required Curriculum (8 Courses):</h4>
-            <ul class="cert-courses-list cert-courses-list--cols">
-              <li><i class="ti ti-circle-check"></i> <span>Start Remote Sensing</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Explore LiDAR in 3D</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Process SAR &amp; Multispectral</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Crunch Spatial Stats</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Analyze Climate Data</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Train ML Models</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Deep Learn Imagery</span></li>
-              <li><i class="ti ti-circle-check"></i> <span>Harness Earth Engine</span></li>
+          </section>
+        </div>
+        <div>
+          <section>
+            <h3 data-ar="الخبرة">Experience</h3>
+            <ul class="list">
+              <li><b data-ar="شريك مؤسس ومطور، Datagris">Co-founder and full-stack developer, Datagris</b><span data-ar="شركة ناشئة في مرحلة مبكرة للخرائط والبرمجيات. من يونيو 2026 حتى الآن، دوام جزئي">Early-stage GIS and software startup. June 2026 to now, part-time</span></li>
+              <li><b data-ar="متدرب مساحة، Immortal Surveying">Surveying trainee, Immortal Surveying</b><span data-ar="المنصورة. من يناير إلى يونيو 2025">Mansoura. January to June 2025</span></li>
+              <li><b data-ar="ليسانس المساحة والخرائط ونظم المعلومات الجغرافية">B.A. Surveying, Cartography and GIS</b><span data-ar="جامعة المنصورة. من 2022 إلى 2026">Mansoura University. 2022 to 2026</span></li>
             </ul>
-          </div>
-          
-          <div class="cert-footer">
-            <span class="cert-date">Completed May 31, 2026</span>
-            <a href="https://www.coursera.org/account/accomplishments/specialization/Z8CHO5F8Q8XX" target="_blank" rel="noopener" class="cert-link">
-              <span data-i18n="c-verify">Verify Credential</span>
-              <i class="ti ti-external-link"></i>
-            </a>
-          </div>
-        </article>
-      </div>
-
-      <!-- Heading for Individual Courses -->
-      <h3 class="certs-subtitle fade-up" style="margin-top: 3.5rem;" data-i18n="certs-sub-indiv">Professional Individual Courses</h3>
-
-      <!-- Grid for Courses -->
-      <div class="courses__grid">
-        
-        <!-- Course 1: IBM -->
-        <article class="cert-card cert-card--course fade-up">
-          <div style="margin-bottom: 0.8rem;">
-            <span class="univ-class-badge badge-ibm">
-              <i class="ti ti-building-factory-2"></i> Professional Industry Certification
-            </span>
-          </div>
-          <div class="cert-card__head" style="align-items: center; gap: 1.2rem;">
-            <div class="univ-logo-box" title="IBM Logo">
-              <img src="./logos/ibm.svg" alt="IBM Official Logo" class="univ-logo-img">
-            </div>
-            <div class="cert-card__title-area">
-              <h3 class="cert-title">Python for Data Science, AI &amp; Development</h3>
-              <span class="cert-issuer">IBM Skills Network</span>
-            </div>
-          </div>
-          <div class="cert-footer">
-            <span class="cert-date">Completed Jan 24, 2026</span>
-            <a href="https://www.coursera.org/account/accomplishments/verify/ALMMFDDSTV1U" target="_blank" rel="noopener" class="cert-link">
-              <span>Verify</span>
-              <i class="ti ti-external-link"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Course 2: UIUC -->
-        <article class="cert-card cert-card--course fade-up delay-1">
-          <div style="margin-bottom: 0.8rem;">
-            <span class="univ-class-badge badge-uiuc">
-              <i class="ti ti-leaf"></i> US Public Research University
-            </span>
-          </div>
-          <div class="cert-card__head" style="align-items: center; gap: 1.2rem;">
-            <div class="univ-logo-box" title="University of Illinois Urbana-Champaign Logo">
-              <img src="./logos/uiuc.svg" alt="University of Illinois Urbana-Champaign Official Logo" class="univ-logo-img">
-            </div>
-            <div class="cert-card__title-area">
-              <h3 class="cert-title">GIS for Sustainability</h3>
-              <span class="cert-issuer">University of Illinois at Urbana-Champaign</span>
-            </div>
-          </div>
-          <div class="cert-footer">
-            <span class="cert-date">Completed Jan 27, 2026</span>
-            <a href="https://www.coursera.org/account/accomplishments/verify/2K1J8HLFQJZX" target="_blank" rel="noopener" class="cert-link">
-              <span>Verify</span>
-              <i class="ti ti-external-link"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Course 3: IBM -->
-        <article class="cert-card cert-card--course fade-up">
-          <div style="margin-bottom: 0.8rem;">
-            <span class="univ-class-badge badge-ibm">
-              <i class="ti ti-terminal-2"></i> Applied Technical Certification
-            </span>
-          </div>
-          <div class="cert-card__head" style="align-items: center; gap: 1.2rem;">
-            <div class="univ-logo-box" title="IBM Logo">
-              <img src="./logos/ibm.svg" alt="IBM Official Logo" class="univ-logo-img">
-            </div>
-            <div class="cert-card__title-area">
-              <h3 class="cert-title">Python Project for Data Science</h3>
-              <span class="cert-issuer">IBM Skills Network</span>
-            </div>
-          </div>
-          <div class="cert-footer">
-            <span class="cert-date">Completed Jan 25, 2026</span>
-            <a href="https://www.coursera.org/account/accomplishments/verify/Y3B2HLT6X5OR" target="_blank" rel="noopener" class="cert-link">
-              <span>Verify</span>
-              <i class="ti ti-external-link"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Course 4: Universiteit Leiden -->
-        <article class="cert-card cert-card--course fade-up delay-1">
-          <div style="margin-bottom: 0.8rem;">
-            <span class="univ-class-badge badge-leiden">
-              <i class="ti ti-building"></i> European Academic Research Institute (Est. 1575)
-            </span>
-          </div>
-          <div class="cert-card__head" style="align-items: center; gap: 1.2rem;">
-            <div class="univ-logo-box" title="Universiteit Leiden Logo">
-              <img src="./logos/leiden.svg" alt="Universiteit Leiden Official Logo" class="univ-logo-img">
-            </div>
-            <div class="cert-card__title-area">
-              <h3 class="cert-title">Miracles of Human Language: Linguistics</h3>
-              <span class="cert-issuer">Universiteit Leiden &amp; Meertens Instituut</span>
-            </div>
-          </div>
-          <div class="cert-footer">
-            <span class="cert-date">Completed Apr 30, 2026</span>
-            <a href="https://www.coursera.org/account/accomplishments/verify/PS6GB34FOWRJ" target="_blank" rel="noopener" class="cert-link">
-              <span>Verify</span>
-              <i class="ti ti-external-link"></i>
-            </a>
-          </div>
-        </article>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 5. SERVICES SECTION -->
-  <section class="services" id="services">
-    <div class="container-xl">
-      <header class="section-head">
-        <span class="section-label fade-up" data-i18n="services-label">05 · Services</span>
-        <h2 class="section-title fade-up delay-1" data-i18n="services-title">Software development<br><em>and GIS mapping services.</em></h2>
-        <p class="section-lead fade-up delay-2" data-i18n="services-lead">Comprehensive geospatial consulting, AI-driven spatial analysis, custom web mapping dashboards, and remote sensing solutions.</p>
-      </header>
-
-      <div class="services__grid">
-        <!-- Service 1 -->
-        <div class="service-card fade-up">
-          <div class="service-icon"><i class="ti ti-world"></i></div>
-          <h3 class="service-title">Business Website</h3>
-          <p class="service-desc">Tailored, fast-loading business portfolios and landing layouts conveying your company identity and core service metrics smoothly.</p>
-        </div>
-
-        <!-- Service 2 -->
-        <div class="service-card fade-up delay-1">
-          <div class="service-icon"><i class="ti ti-layout-sidebar"></i></div>
-          <h3 class="service-title">Landing Page</h3>
-          <p class="service-desc">Clean, optimized layouts built to showcase products, software services, or campaigns with clear visitor flows and lead submissions.</p>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="service-card fade-up delay-2">
-          <div class="service-icon"><i class="ti ti-chart-bar"></i></div>
-          <h3 class="service-title">Web Dashboard</h3>
-          <p class="service-desc">Sophisticated dashboard interfaces with interactive data visualization, clean inventory logs, charts, and secure local databases.</p>
-        </div>
-
-        <!-- Service 4 -->
-        <div class="service-card fade-up">
-          <div class="service-icon"><i class="ti ti-map-search"></i></div>
-          <h3 class="service-title">GIS Map System</h3>
-          <p class="service-desc">Custom interactive mapping pages featuring marker filtering, GeoJSON spatial overlays, location pins, and custom maps stylings.</p>
-        </div>
-
-        <!-- Service 5 -->
-        <div class="service-card fade-up delay-1 span-2">
-          <div class="service-icon"><i class="ti ti-app-window"></i></div>
-          <h3 class="service-title">Custom Web App</h3>
-          <p class="service-desc">Complete full-stack solutions linking responsive React components with Express API backend routes and robust SQLite database tables.</p>
+          </section>
+          <section>
+            <h3 data-ar="الشهادات">Certificates</h3>
+            <ul class="list">
+          <li><a href="https://www.coursera.org/account/accomplishments/specialization/Z8CHO5F8Q8XX">Satellite Imagery, Remote Sensing &amp; Machine Learning</a><span data-ar="8 دورات، Coursera، مايو 2026">8 courses, Coursera, May 2026</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/specialization/W8CE1FP28YR9">Geographic Information Systems</a><span data-ar="4 دورات، University of California, Davis، يناير 2026">4 courses, University of California, Davis, January 2026</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/2K1J8HLFQJZX">GIS for Sustainability</a><span data-ar="University of Michigan، يناير 2026">University of Michigan, January 2026</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/K5W3EVF2XJJO">Develop Generative AI Applications</a><span data-ar="IBM، سبتمبر 2026">IBM, September 2026</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/ALMMFDDSTV1U">Python for Data Science, AI &amp; Development</a><span data-ar="IBM، يناير 2026">IBM, January 2026</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/Y3B2HLT6X5OR">Python Project for Data Science</a><span data-ar="IBM، يناير 2026">IBM, January 2026</span></li>
+            </ul>
+          </section>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 6. CONTACT SECTION -->
-  <section class="contact" id="contact">
-    <div class="container-xl contact__inner">
-        <span class="section-label">06 · Contact</span>
-        <h3 data-i18n="contact-direct-title">Direct Channels</h3>
-        
-        <div class="contact-channels">
-          <div class="contact-item">
-            <div class="contact-icon-box" style="color: var(--terracotta);"><i class="ti ti-phone"></i></div>
-            <div class="contact-details">
-              <span class="label" data-i18n="contact-phone-lbl">Phone</span>
-              <a href="tel:+201071840475">+20 107 184 0475</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon-box" style="color: #25d366;"><i class="ti ti-brand-whatsapp"></i></div>
-            <div class="contact-details">
-              <span class="label" data-i18n="contact-wa-lbl">WhatsApp</span>
-              <a href="https://wa.me/201071840475" target="_blank" rel="noopener">+20 107 184 0475</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon-box" style="color: var(--terracotta);"><i class="ti ti-mail"></i></div>
-            <div class="contact-details">
-              <span class="label" data-i18n="contact-email-lbl">Email Address</span>
-              <a href="mailto:a.sayed1543@gmail.com">a.sayed1543@gmail.com</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon-box" style="color: #0a66c2;"><i class="ti ti-brand-linkedin"></i></div>
-            <div class="contact-details">
-              <span class="label" data-i18n="contact-linkedin-lbl">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/ahmed-elmorsy-787b28392/" target="_blank" rel="noopener">linkedin.com/in/ahmed-elmorsy-787b28392</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact__map-wrap">
-          <h3 data-i18n="contact-location-title">Office Location</h3>
-          <!-- Map Rendering Area -->
-          <div id="egypt-map"></div>
-        </div>
-      </div>
-
-      <!-- Contact Message Form Panel -->
-      <div class="contact__form-panel fade-up delay-1">
-        <h3 data-i18n="form-title">Send a Message</h3>
-        
-        <form id="contact-form" name="contact" method="POST" data-netlify="true">
-          <!-- Hidden input for Netlify Form recognition -->
-          <input type="hidden" name="form-name" value="contact">
-
-          <label class="form-group">
-            <span data-i18n="form-name-lbl">Your Name</span>
-            <input type="text" id="form-name" name="name" class="form-control-gis" placeholder="Ahmed Ali" required>
-          </label>
-
-          <label class="form-group">
-            <span data-i18n="form-email-lbl">Your Email</span>
-            <input type="email" id="form-email" name="email" class="form-control-gis" placeholder="example@domain.com" required>
-          </label>
-
-          <label class="form-group">
-            <span data-i18n="form-project-lbl">Project Type</span>
-            <select id="form-project-type" name="project-type" class="form-control-gis form-select-gis" required>
-              <option value="" disabled selected data-i18n="form-select-opt">Select an option...</option>
-              <option value="gis-map" data-i18n="opt-gis">GIS Interactive Map</option>
-              <option value="dashboard" data-i18n="opt-dashboard">Web Dashboard</option>
-              <option value="custom-app" data-i18n="opt-custom">Custom Web App</option>
-              <option value="landing-page" data-i18n="opt-landing">Landing Page</option>
-              <option value="other" data-i18n="opt-other">Other Inquiry</option>
-            </select>
-          </label>
-
-          <label class="form-group">
-            <span data-i18n="form-message-lbl">Message Details</span>
-            <textarea id="form-message" name="message" rows="5" class="form-control-gis" placeholder="Tell me about your project, data files, layout requirements..." required></textarea>
-          </label>
-
-          <button type="submit" class="submit-btn">
-            <span data-i18n="form-submit">Send Message</span>
-            <i class="ti ti-send"></i>
-          </button>
-        </form>
-
-        <div id="form-feedback" style="display: none;" data-i18n="form-feedback">
-          Message sent successfully! Thank you for reaching out.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container-xl footer__inner">
-      <div class="footer__brand">
-        <div class="footer-name">Ahmed Elmorsy</div>
-        <p data-i18n="footer-desc">GIS Analyst, Remote Sensing Specialist, Spatial AI &amp; Vibe Coder based in Egypt.</p>
-      </div>
-      <div class="footer__col">
-        <h4 data-i18n="footer-nav-title">Navigation</h4>
-        <ul>
-          <li><a href="#about" data-i18n="nav-about">About Me</a></li>
-          <li><a href="#projects" data-i18n="nav-projects">Featured Projects</a></li>
-          <li><a href="#skills" data-i18n="nav-skills">Skills Toolkit</a></li>
-          <li><a href="#certificates" data-i18n="nav-certificates">Certificates</a></li>
-          <li><a href="#services" data-i18n="nav-services">Offered Services</a></li>
-          <li><a href="#contact" data-i18n="nav-contact">Contact Channels</a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h4 data-i18n="footer-sync-title">Geospatial Sync</h4>
-        <ul>
-          <li data-i18n="footer-loc">Mansoura, Egypt</li>
-          <li class="em" data-i18n="footer-tz">UTC+02:00 Timezone</li>
-          <li data-i18n="footer-remote">Available for Remote &amp; Freelance Contracts</li>
-        </ul>
-      </div>
-    </div>
-    <div class="container-xl footer__base">
-      <div>&copy; 2026 Ahmed Elmorsy. All Rights Reserved.</div>
-      <div class="footer-socials">
-        <a href="tel:+201071840475" aria-label="Phone"><i class="ti ti-phone"></i></a>
-        <a href="https://wa.me/201071840475" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
-        <a href="mailto:a.sayed1543@gmail.com" aria-label="Email"><i class="ti ti-mail"></i></a>
-        <a href="https://www.linkedin.com/in/ahmed-elmorsy-787b28392/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Breathing Orb guide -->
-  <div class="breath-guide" id="breathGuide">
-    <div class="breath-orb"></div>
-    <div class="breath-info">
-      <span class="breath-label">System Sync</span>
-      <span class="breath-phase" id="breathPhase">calibrating...</span>
-    </div>
-  </div>
-
-  <!-- PDF Preview Modal -->
-  <div class="pdf-modal" id="pdfModal" aria-hidden="true" role="dialog">
-    <div class="pdf-modal__backdrop" id="pdfModalBackdrop"></div>
-    <div class="pdf-modal__dialog">
-      <header class="pdf-modal__header">
-        <div class="pdf-modal__title-wrap">
-          <i class="ti ti-file-text pdf-modal__icon"></i>
-          <h3 class="pdf-modal__title" id="pdfModalTitle">Document Preview</h3>
-        </div>
-        <div class="pdf-modal__actions">
-          <a href="#" id="pdfModalDownload" download class="pdf-modal__download-btn">
-            <i class="ti ti-download"></i>
-            <span>Download PDF</span>
-          </a>
-          <button class="pdf-modal__close-btn" id="pdfModalClose" aria-label="Close modal">
-            <i class="ti ti-x"></i>
-          </button>
-        </div>
-      </header>
-      <div class="pdf-modal__body">
-        <iframe id="pdfModalIframe" src="" title="PDF Preview"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="./main.js"></script>
+    <section class="band wrap contact" id="contact">
+      <h2 data-ar="محتاج خريطة أو متجر أو لوحة بيانات؟">Need a map, a store or a dashboard?</h2>
+      <p data-ar="أرسل لي ما لديك وما تحتاجه. متاح لوظائف عن بُعد ومشاريع حرة.">Send me what you have and what you need. I’m available for remote jobs and freelance projects.</p>
+      <ul>
+        <li><span data-ar="البريد">Email</span><a href="mailto:ahmed.elmorssy.work@gmail.com">ahmed.elmorssy.work@gmail.com</a></li>
+        <li><span data-ar="واتساب">WhatsApp</span><a href="https://wa.me/201017840475" dir="ltr">+20 101 784 0475</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ahmed-elmorsy-787b28392/">ahmed-elmorsy</a></li>
+        <li><span>GitHub</span><a href="https://github.com/ahmedelmorsyy">ahmedelmorsyy</a></li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
-

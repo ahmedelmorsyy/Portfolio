@@ -1,0 +1,31 @@
+/* Shared by the home page and the Map Explorer. Colours come from the maps: desert, farmland, ink. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #14201a;
+  --ink-2: #4c5a52;
+  --line: #d5dad4;
+  --tint: #f1f3ee;
+  --farm: #0b5d3b;
+  --link: #0b5d3b;
+  --desert: #f6bd2f;
+  --on-field: #14201a;
+  --font: 'Archivo Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #101713;
+  --ink: #edf1ea;
+  --ink-2: #aab5ac;
+  --line: #2d3932;
+  --tint: #19221d;
+  --link: #7fce9f;
+}
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font); -webkit-text-size-adjust: 100%; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+button, select, input { font: inherit; color: inherit; }
