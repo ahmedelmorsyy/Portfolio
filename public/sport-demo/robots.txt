@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /privacy
+Allow: /cookies
+Allow: /terms
+
+Disallow: /app
+Disallow: /select
+Disallow: /console
+Disallow: /portal
+Disallow: /members
+Disallow: /students
+Disallow: /players
+Disallow: /attendance
+Disallow: /payments
+Disallow: /settings
+Disallow: /billing
+Disallow: /inventory
+Disallow: /api/
+
+Sitemap: https://sport.datagris.com/sitemap.xml

@@ -1,0 +1,1 @@
+var e=``.replace(/\/+$/,``);function t(){return!!globalThis.Capacitor?.isNativePlatform?.()}function n(t){return`${e}${t}`}export{t as n,n as t};

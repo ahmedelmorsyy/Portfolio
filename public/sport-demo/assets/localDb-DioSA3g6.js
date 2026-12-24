@@ -1,0 +1,1 @@
+function e(e){return new Promise((t,n)=>{let r=new FileReader;r.onload=()=>t(String(r.result??``)),r.onerror=()=>n(r.error),r.readAsDataURL(e)})}function t(e,t){try{let n=localStorage.getItem(e);return n?JSON.parse(n):t}catch{return t}}function n(e,t){localStorage.setItem(e,JSON.stringify(t))}export{t as n,n as r,e as t};
