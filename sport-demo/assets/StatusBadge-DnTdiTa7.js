@@ -1,0 +1,1 @@
+import{r as e}from"./LocaleContext-CRzY29fo.js";var t=e();function n({tone:e,children:n}){return(0,t.jsx)(`span`,{className:`status-badge status-badge--${e}`,children:n})}export{n as t};

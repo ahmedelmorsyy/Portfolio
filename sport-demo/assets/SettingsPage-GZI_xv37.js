@@ -1,0 +1,1 @@
+import{r as e}from"./LocaleContext-CRzY29fo.js";import{t}from"./SettingsPanel-CRnHQClB.js";var n=e();function r(){return(0,n.jsx)(`div`,{className:`reg`,children:(0,n.jsx)(t,{})})}export{r as SettingsPage};
